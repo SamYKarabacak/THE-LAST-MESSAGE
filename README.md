@@ -5,13 +5,18 @@
 A message arrives at 2:17 a.m. The sender knows what is in your kitchen and
 what you have been trying to forget. Your replies decide where the night leads.
 
-[Play on itch.io](https://samykar.itch.io/the-last-message)
+**[Play in your browser](https://samykar.itch.io/the-last-message)** · [Play locally](#play-locally) · [Development notes](docs.md)
+
+Click, tap, or press **Space** or **Enter** to advance. When a reply appears,
+select it or press its number key. You can change the pace, motion, and sound
+in **Settings**.
+
+The story deals with grief, guilt, manipulation, and an implied death in a fire.
 
 ## The game
 
 - A branching horror story with four endings, including a hidden route.
 - A phone interface, room visuals, and sound made with the Web Audio API.
-- Keyboard controls and settings for audio, text, motion, and pacing.
 - Local saves, a transcript, an ending collection, and progress export/import.
 
 ## Play locally
@@ -34,15 +39,15 @@ export/import to keep a separate copy.
 The game uses HTML, CSS, and JavaScript, with styles, visuals, and sound code
 embedded in `index.html`. There is no build step or external runtime dependency.
 
-Run the repository smoke tests with Node.js:
+Run the [smoke tests](tests/source.test.cjs) with Node.js.
 
 ```sh
 node --test tests/*.test.cjs
 ```
 
-They check script syntax, story transitions, ending reachability, and save
-restoration. Browser and device playtesting still need to be done separately.
-[Repository notes](docs.md) describe the test scope and screenshot captures.
+The tests check script syntax, story transitions, choice timing, save restoration,
+and whether all four endings can be reached. They do not cover browser controls,
+audio, or device layouts.
 
 The source contains the full story and all ending conditions, so expect spoilers.
 
