@@ -1,31 +1,15 @@
-# Development notes
+# Development
 
-## Source layout
+[The complete game](index.html) includes the story, interface, styles, visuals, and Web Audio code. The source reveals all four endings.
 
-`index.html` is the complete game: story, state handling, interface, styles, visuals, and Web Audio sound. Edit it directly and open the same file to play. There is no build step.
+## Local server
 
-For consistent save storage while testing, serve the repository over HTTP:
-
-```sh
-python -m http.server 8000
-```
-
-Open `http://localhost:8000`. A file URL and a localhost URL may use different save storage.
+Run `python -m http.server 8000 --bind 127.0.0.1` from the project folder and open [localhost:8000](http://127.0.0.1:8000). File and HTTP sessions can use separate saves. Export progress before switching.
 
 ## Tests
 
-```sh
-node --test tests/*.test.cjs
-```
+Run `node --test tests/*.test.cjs`. The [test suite](tests/source.test.cjs) checks script syntax, story transitions, all four endings, choice timing, and save restoration.
 
-The included suite checks script syntax, legal story transitions, reachability of all four endings, save restoration, and choice timing.
+Before release, test keyboard input, audio, screen sizes, and save recovery in a browser. Earlier screenshots show layout only. The capture process hid the storage warning.
 
-Before a release, play through the game in a browser and check keyboard controls, audio, responsive layout, and save/reload behavior. The source tests do not cover those interactions.
-
-## Earlier screenshot captures
-
-Earlier captures used Chromium's document-content API. The storage warning was hidden in those captures only; the game itself retained normal storage handling. Those images show layout and do not establish file-navigation, save, or device compatibility.
-
-## Rights
-
-See [COPYRIGHT.md](COPYRIGHT.md). The story and ending conditions are visible in the source, so expect spoilers.
+[Game overview](README.md) · [Copyright](COPYRIGHT.md)
